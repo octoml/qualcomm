@@ -65,7 +65,7 @@ def advanced_time_evaluator(m, func_name, ctx, number=1, repeat=1, min_repeat_ms
         repeats_to_cooldown = max(round(ms_to_s(time_to_work_ms)/one_run_time), 1)
 
         def _time_evaluator(func_name, m, ctx, number=1, repeat=1, min_repeat_ms=0, cooldown_interval_ms=0, repeats_to_cooldown=1, f_preproc=""):
-            def evaluator(mod_func_name):
+            def evaluator(mod_func_name=None):
                 import time
                 from tvm.runtime.module import BenchmarkResult
                 results = []
