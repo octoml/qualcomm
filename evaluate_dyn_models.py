@@ -40,14 +40,14 @@ def get_args():
         "-r",
         "--rpc_tracker_host",
         type=str,
-        default=os.environ["TVM_TRACKER_HOST"],
+        default=os.environ.get("TVM_TRACKER_HOST"),
         help="RPC tracker host IP address",
     )
     parser.add_argument(
         "-p",
         "--rpc_tracker_port",
         type=str,
-        default=os.environ["TVM_TRACKER_PORT"],
+        default=os.environ.get("TVM_TRACKER_PORT"),
         help="RPC tracker host port",
     )
     parser.add_argument(
@@ -96,6 +96,10 @@ def get_args():
     )
 
     args = parser.parse_args()
+    if not args.rpc_tracker_host:
+        parser.error("set --rpc_tracker_host or TVM_TRACKER_HOST")
+    if not args.rpc_tracker_port:
+        parser.error("set --rpc_tracker_port or TVM_TRACKER_PORT")
     return args
 
 args = get_args()
